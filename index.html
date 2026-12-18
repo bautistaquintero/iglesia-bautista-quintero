@@ -1,0 +1,312 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Iglesia Bautista Quintero</title>
+  <style>
+    :root {
+      --oscuro: #103e45;
+      --medio: #17666a;
+      --menta: #36877e;
+      --blanco: #ffffff;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      color: var(--blanco);
+      background: linear-gradient(
+        180deg,
+        var(--oscuro) 0%,
+        var(--medio) 55%,
+        var(--menta) 100%
+      );
+    }
+
+    .contenedor {
+      width: min(1100px, 90%);
+      margin: auto;
+    }
+
+    header {
+      padding: 28px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .marca {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .simbolo {
+      width: 65px;
+      height: 65px;
+      object-fit: contain;
+    }
+
+    .separador {
+      height: 55px;
+      width: 1px;
+      background: rgba(255,255,255,.6);
+    }
+
+    .nombre {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: .5px;
+    }
+
+    nav {
+      display: flex;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    a { color: inherit; }
+
+    nav a {
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    section {
+      padding: 90px 0;
+      text-align: center;
+    }
+
+    .bienvenida {
+      padding: 110px 0 120px;
+    }
+
+    h1 {
+      font-size: clamp(36px, 6vw, 65px);
+      line-height: 1.15;
+      margin: 0 0 24px;
+    }
+
+    h2 {
+      font-size: clamp(26px, 4vw, 36px);
+      margin: 0 0 24px;
+    }
+
+    p { line-height: 1.7; }
+
+    .subtitulo {
+      font-size: 21px;
+      margin-bottom: 12px;
+    }
+
+    .boton {
+      display: inline-block;
+      padding: 15px 30px;
+      margin-top: 22px;
+      background: #fff;
+      color: #174d51;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .evento {
+      max-width: 780px;
+      margin: 35px auto 0;
+      padding: 38px 25px;
+      background: rgba(255,255,255,.11);
+      border: 1px solid rgba(255,255,255,.22);
+      border-radius: 20px;
+    }
+
+    .evento h3 { font-size: 27px; }
+
+    .controles {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .controles button {
+      border: 1px solid rgba(255,255,255,.5);
+      background: transparent;
+      color: white;
+      border-radius: 50%;
+      width: 42px;
+      height: 42px;
+      cursor: pointer;
+    }
+
+    .versiculo {
+      max-width: 650px;
+      margin: auto;
+      font-size: 22px;
+      font-style: italic;
+    }
+
+    .horarios {
+      font-size: 19px;
+    }
+
+    footer {
+      padding: 35px 0;
+      text-align: center;
+      border-top: 1px solid rgba(255,255,255,.2);
+      font-size: 13px;
+    }
+
+    @media (max-width: 650px) {
+      header { justify-content: center; }
+      nav { justify-content: center; }
+      .bienvenida { padding: 75px 0; }
+      section { padding: 65px 0; }
+      .nombre { font-size: 14px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="contenedor">
+
+  <header id="inicio">
+    <div class="marca">
+      <!-- Subiremos el símbolo original más adelante -->
+      <img class="simbolo" src="images/logo.png"
+           alt="Símbolo de Iglesia Bautista Quintero">
+      <div class="separador"></div>
+      <div class="nombre">IGLESIA BAUTISTA<br>QUINTERO</div>
+    </div>
+
+    <nav>
+      <a href="#inicio">Inicio</a>
+      <a href="#eventos">Eventos</a>
+      <a href="#horarios">Horarios</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="bienvenida">
+      <h1>¡Qué bueno que estás aquí!</h1>
+      <p class="subtitulo">Hay un lugar para ti.</p>
+      <p>Ven a conocer a Jesús y descubrir el amor de Dios para tu vida.</p>
+      <a class="boton" href="#horarios">Te esperamos</a>
+    </section>
+
+    <section id="eventos">
+      <h2>Próximos eventos</h2>
+
+      <div class="evento" aria-live="polite">
+        <h3 id="evento-titulo"></h3>
+        <p id="evento-fecha"></p>
+        <p id="evento-descripcion"></p>
+      </div>
+
+      <div class="controles">
+        <button onclick="cambiarEvento(-1)" aria-label="Evento anterior">❮</button>
+        <button onclick="cambiarEvento(1)" aria-label="Evento siguiente">❯</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>Un mensaje para hoy</h2>
+      <p class="versiculo" id="versiculo"></p>
+      <p id="referencia"></p>
+    </section>
+
+    <section id="horarios">
+      <h2>Te esperamos</h2>
+      <div class="horarios">
+        <p>Próximamente publicaremos nuestros horarios.</p>
+      </div>
+    </section>
+
+    <section id="contacto">
+      <h2>Ven a visitarnos</h2>
+      <p>Baquedano 2335, Quintero, Chile</p>
+      <a class="boton"
+         href="https://www.google.com/maps/search/?api=1&query=Baquedano%202335%2C%20Quintero%2C%20Chile"
+         target="_blank" rel="noopener noreferrer">
+        Cómo llegar
+      </a>
+    </section>
+  </main>
+
+</div>
+
+<footer>
+  Iglesia Bautista Quintero · Todos son bienvenidos
+</footer>
+
+<script>
+  // Eventos de demostración: reemplazaremos estos datos.
+  const eventos = [
+    {
+      titulo: "Bienvenidos",
+      fecha: "Te invitamos a participar",
+      descripcion: "Pronto compartiremos nuestras actividades."
+    },
+    {
+      titulo: "Actividades especiales",
+      fecha: "Próximamente",
+      descripcion: "Aquí aparecerán las invitaciones de la iglesia."
+    }
+  ];
+
+  let indiceEvento = 0;
+
+  function mostrarEvento() {
+    const evento = eventos[indiceEvento];
+    document.getElementById("evento-titulo").textContent = evento.titulo;
+    document.getElementById("evento-fecha").textContent = evento.fecha;
+    document.getElementById("evento-descripcion").textContent = evento.descripcion;
+  }
+
+  function cambiarEvento(direccion) {
+    indiceEvento = (indiceEvento + direccion + eventos.length) % eventos.length;
+    mostrarEvento();
+  }
+
+  mostrarEvento();
+
+  // Rotación diaria local de versículos.
+  const versiculos = [
+    {
+      texto: "El Señor es mi pastor; nada me faltará.",
+      referencia: "Salmos 23:1"
+    },
+    {
+      texto: "Estad siempre gozosos.",
+      referencia: "1 Tesalonicenses 5:16"
+    },
+    {
+      texto: "Porque para Dios nada hay imposible.",
+      referencia: "Lucas 1:37"
+    }
+  ];
+
+  const hoy = new Date();
+  const inicioAno = new Date(hoy.getFullYear(), 0, 1);
+  const numeroDia = Math.floor(
+    (Date.UTC(hoy.getFullYear(), hoy.getMonth(), hoy.getDate()) -
+     Date.UTC(inicioAno.getFullYear(), 0, 1)) / 86400000
+  );
+
+  const versiculo = versiculos[numeroDia % versiculos.length];
+
+  document.getElementById("versiculo").textContent = "“" + versiculo.texto + "”";
+  document.getElementById("referencia").textContent = versiculo.referencia;
+</script>
+
+</body>
+</html>
