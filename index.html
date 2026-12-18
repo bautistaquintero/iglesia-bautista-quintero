@@ -322,6 +322,116 @@
     height: 28px;
   }
 }
+    
+/* SECCIÓN SOBRE NOSOTROS */
+
+.tarjeta-nosotros {
+  max-width: 850px;
+  margin: 0 auto;
+  padding: 38px 28px;
+  border-radius: 24px;
+  background: rgba(8, 55, 61, 0.72);
+  border: 1px solid rgba(255,255,255,0.22);
+  box-shadow: 0 12px 35px rgba(0,0,0,0.12);
+}
+
+.nosotros-bienvenida {
+  font-size: 19px;
+  font-weight: 500;
+  margin: 0 auto 16px;
+  max-width: 650px;
+}
+
+.nosotros-descripcion {
+  max-width: 650px;
+  margin: 0 auto 30px;
+  color: #d6f0e9;
+  font-size: 16px;
+}
+
+.cualidades {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.cualidad {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 24px 12px;
+  min-height: 145px;
+  border-radius: 16px;
+  background: rgba(255,255,255,0.055);
+  border: 1px solid var(--color-cualidad);
+}
+
+.cualidad svg {
+  width: 40px;
+  height: 40px;
+  fill: none;
+  stroke: var(--color-cualidad);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cualidad span {
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.color-amarillo {
+  --color-cualidad: #E9BC58;
+}
+
+.color-coral {
+  --color-cualidad: #ED8D75;
+}
+
+.color-verde {
+  --color-cualidad: #80C6A2;
+}
+
+.color-violeta {
+  --color-cualidad: #B8A1E9;
+}
+
+@media (max-width: 650px) {
+  .tarjeta-nosotros {
+    padding: 30px 16px;
+  }
+
+  .nosotros-bienvenida {
+    font-size: 17px;
+  }
+
+  .nosotros-descripcion {
+    font-size: 15px;
+  }
+
+  .cualidades {
+    gap: 12px;
+  }
+
+  .cualidad {
+    min-height: 135px;
+    padding: 18px 8px;
+  }
+
+  .cualidad svg {
+    width: 34px;
+    height: 34px;
+  }
+
+  .cualidad span {
+    font-size: 14px;
+  }
+}
   </style>
 </head>
 <body>
