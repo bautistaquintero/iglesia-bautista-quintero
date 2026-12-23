@@ -154,6 +154,40 @@
       font-style: italic;
     }
 
+.tarjeta-versiculo {
+  max-width: 760px;
+  margin: auto;
+  padding: 32px 24px;
+  background: #234c63;
+  border: 1px solid rgba(255,255,255,0.20);
+  border-radius: 22px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+  text-align: center;
+}
+
+.categoria-versiculo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 20px 0 24px;
+  padding: 9px 18px;
+  background: rgba(255,255,255,0.12);
+  border-radius: 30px;
+  color: #b9e8df;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.categoria-versiculo svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
     .horarios {
       font-size: 19px;
     }
@@ -641,13 +675,20 @@
       </div>
     </section>
 
-    <section>
-      <h2>Un mensaje para hoy</h2>
-      <p class="versiculo" id="versiculo"></p>
-      <p id="referencia"></p>
-    </section>
-
     
+<section id="mensaje-diario">
+    <div class="tarjeta-versiculo">
+        <h2>Un mensaje para hoy</h2>
+
+        <div class="categoria-versiculo">
+            <span id="icono-versiculo"></span>
+            <span id="categoria-versiculo"></span>
+        </div>
+
+        <p class="versiculo" id="versiculo"></p>
+        <p id="referencia"></p>
+    </div>
+</section>
 
 <section id="horarios" class="seccion-horarios">
   <div class="tarjeta-horarios">
@@ -808,21 +849,91 @@
   mostrarEvento();
 
   // Rotación diaria local de versículos.
-  const versiculos = [
-    {
-      texto: "El Señor es mi pastor; nada me faltará.",
-      referencia: "Salmos 23:1"
-    },
-    {
-      texto: "Estad siempre gozosos.",
-      referencia: "1 Tesalonicenses 5:16"
-    },
-    {
-      texto: "Porque para Dios nada hay imposible.",
-      referencia: "Lucas 1:37"
-    }
-  ];
+  
+const versiculos = [
+  {
+    texto: "El Señor es mi pastor; nada me faltará.",
+    referencia: "Salmos 23:1",
+    categoria: "Confianza"
+  },
+  {
+    texto: "Estad siempre gozosos.",
+    referencia: "1 Tesalonicenses 5:16",
+    categoria: "Gozo"
+  },
+  {
+    texto: "Porque nada hay imposible para Dios.",
+    referencia: "Lucas 1:37",
+    categoria: "Fe"
+  },
+  {
+    texto: "Todo lo puedo en Cristo que me fortalece.",
+    referencia: "Filipenses 4:13",
+    categoria: "Fortaleza"
+  },
+  {
+    texto: "Dios es amor.",
+    referencia: "1 Juan 4:8",
+    categoria: "Amor"
+  },
+  {
+    texto: "Orad sin cesar.",
+    referencia: "1 Tesalonicenses 5:17",
+    categoria: "Oración"
+  },
+  {
+    texto: "Encomienda a Jehová tu camino, Y confía en él; y él hará.",
+    referencia: "Salmos 37:5",
+    categoria: "Confianza"
+  },
+  {
+    texto: "El gozo de Jehová es vuestra fuerza.",
+    referencia: "Nehemías 8:10",
+    categoria: "Gozo"
+  },
+  {
+    texto: "Porque por fe andamos, no por vista.",
+    referencia: "2 Corintios 5:7",
+    categoria: "Fe"
+  },
+  {
+    texto: "Jehová es mi luz y mi salvación; ¿de quién temeré?",
+    referencia: "Salmos 27:1",
+    categoria: "Esperanza"
+  },
+  {
+    texto: "Dad gracias en todo.",
+    referencia: "1 Tesalonicenses 5:18",
+    categoria: "Gratitud"
+  },
+  {
+    texto: "El amor nunca deja de ser.",
+    referencia: "1 Corintios 13:8",
+    categoria: "Amor"
+  }
+];
+  
+const iconosVersiculos = {
+  Confianza: "shield-check",
+  Gozo: "smile",
+  Fe: "sparkles",
+  Fortaleza: "mountain",
+  Amor: "heart",
+  Oración: "hand-heart",
+  Esperanza: "sunrise",
+  Gratitud: "gift"
+};
 
+const dibujosVersiculos = {
+  "shield-check": '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>',
+  smile: '<circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9h.01M15 9h.01"/>',
+  sparkles: '<path d="m12 3 1.9 6.1L20 11l-6.1 1.9L12 19l-1.9-6.1L4 11l6.1-1.9L12 3z"/>',
+  mountain: '<path d="m2 20 7-12 4 6 2-3 7 9H2z"/>',
+  heart: '<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/>',
+  "hand-heart": '<path d="M12 8c-2-3-6-1-6 2 0 3 6 6 6 6s6-3 6-6c0-3-4-5-6-2z"/><path d="M2 20h20M5 20l3-3h8l3 3"/>',
+  sunrise: '<path d="M2 18h20M12 3v3M4 9l2 2M20 9l-2 2"/><path d="M6 18a6 6 0 0 1 12 0"/>',
+  gift: '<rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18"/><path d="M12 8C6 8 6 2 9 2c2 0 3 3 3 6zm0 0c6 0 6-6 3-6-2 0-3 3-3 6z"/>'
+};
   const hoy = new Date();
   const inicioAno = new Date(hoy.getFullYear(), 0, 1);
   const numeroDia = Math.floor(
@@ -834,6 +945,18 @@
 
   document.getElementById("versiculo").textContent = "“" + versiculo.texto + "”";
   document.getElementById("referencia").textContent = versiculo.referencia;
+  
+document.getElementById("categoria-versiculo").textContent =
+  versiculo.categoria;
+
+const nombreIcono = iconosVersiculos[versiculo.categoria];
+const dibujoIcono = dibujosVersiculos[nombreIcono];
+
+document.getElementById("icono-versiculo").innerHTML =
+  `<svg viewBox="0 0 24 24"
+        aria-hidden="true">
+    ${dibujoIcono}
+  </svg>`;
 </script>
 
 </body>
