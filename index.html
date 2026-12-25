@@ -973,15 +973,33 @@ const dibujosVersiculos = {
   sunrise: '<path d="M2 18h20M12 3v3M4 9l2 2M20 9l-2 2"/><path d="M6 18a6 6 0 0 1 12 0"/>',
   gift: '<rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18"/><path d="M12 8C6 8 6 2 9 2c2 0 3 3 3 6zm0 0c6 0 6-6 3-6-2 0-3 3-3 6z"/>'
 };
-  const hoy = new Date();
-  const inicioAno = new Date(hoy.getFullYear(), 0, 1);
-  const numeroDia = Math.floor(
-    (Date.UTC(hoy.getFullYear(), hoy.getMonth(), hoy.getDate()) -
-     Date.UTC(inicioAno.getFullYear(), 0, 1)) / 86400000
+  function obtenerIndiceVersiculo() {
+  const partes = new Intl.DateTimeFormat("en-US", {
+    timeZone: "America/Santiago",
+    year: "numeric",
+    month: "numeric",
+    day: "numeric",
+    hour: "numeric",
+    hourCycle: "h23"
+  }).formatToParts(new Date());
+
+  const datos = Object.fromEntries(
+    partes.map(parte => [parte.type, Number(parte.value)])
   );
 
-  const versiculo = versiculos[numeroDia % versiculos.length];
+  const inicio = Date.UTC(datos.year, 0, 1);
+  const fecha = Date.UTC(datos.year, datos.month - 1, datos.day);
+  const numeroDia = Math.floor((fecha - inicio) / 86400000);
 
+  const turno = datos.hour < 12 ? 0 : 1;
+
+  return (numeroDia * 2 + turno) % versiculos.length;
+}
+
+let versiculo;
+
+function actualizarVersiculo() {
+  versiculo = versiculos[obtenerIndiceVersiculo()];
   document.getElementById("versiculo").textContent = "“" + versiculo.texto + "”";
   document.getElementById("referencia").textContent = versiculo.referencia;
   
@@ -996,6 +1014,13 @@ document.getElementById("icono-versiculo").innerHTML =
         aria-hidden="true">
     ${dibujoIcono}
   </svg>`;
+  }
+
+actualizarVersiculo();
+
+setInterval(() => {
+  actualizarVersiculo();
+}, 30000);
 </script>
 
 </body>
