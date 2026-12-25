@@ -5,6 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Iglesia Bautista Quintero</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&display=swap" rel="stylesheet">
   <style>
     :root {
       --oscuro: #17666a;
@@ -96,6 +97,24 @@
       margin: 0 0 24px;
     }
 
+.bienvenida h1 {
+  font-family: "Caveat", cursive;
+  font-size: clamp(48px, 9vw, 85px);
+  font-weight: 700;
+  line-height: 1.05;
+}
+
+.bienvenida h1::after {
+  content: "";
+  display: block;
+  width: 55%;
+  max-width: 280px;
+  height: 5px;
+  background: #FFFFFF;
+  border-radius: 50%;
+  transform: rotate(-3deg);
+  margin: 12px auto 0;
+}
     h2 {
       font-size: clamp(26px, 4vw, 36px);
       margin: 0 0 24px;
